@@ -1,0 +1,97 @@
+# Heat Connect Card
+
+Status lamps for a Home Assistant dashboard. Each row can show a connection, a yes or no, or a live sensor value with an icon.
+
+The card type is `custom:heat-connect-card`.
+
+<!-- ha-marketplace:exclude-start -->
+## Install
+
+Home Assistant 2026.11 or newer.
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=SirGoodenough&repository=heat-connect-card&category=plugin)
+
+That My Link opens this repository in your own Home Assistant. Add it, then install it. Reload the browser before you add the card.
+
+You can also add it by hand:
+
+1. Open **Settings**, then **Marketplace**.
+2. Select **Add from link**.
+3. Enter `https://github.com/SirGoodenough/heat-connect-card`.
+4. Select **Add**, then install the card.
+5. Reload the browser.
+
+The Marketplace copies `heat-connect-card.js` to `www/community/heat-connect-card/` and registers it as a dashboard resource.
+<!-- ha-marketplace:exclude-end -->
+
+## Card
+
+```yaml
+type: custom:heat-connect-card
+title: Heating Enable
+connected_when: "on"
+entities:
+  - entity: binary_sensor.oil_heat_disable
+    name: Oil E
+    row: 1
+  - entity: binary_sensor.wood_disable
+    name: Wood E
+    row: 1
+  - entity: binary_sensor.pellet_feed
+    name: Pellet Feed
+    style: yesno
+    row: 1
+  - entity: binary_sensor.oil
+    name: Oil T
+    style: yesno
+    row: 2
+  - entity: binary_sensor.wood
+    name: Wood T
+    style: yesno
+    row: 2
+  - entity: binary_sensor.wood_fan
+    name: Wood Fan
+    style: yesno
+    row: 3
+  - entity: sensor.fan_speed
+    name: Fan Speed
+    style: value
+    icon: mdi:fan
+    row: 3
+```
+
+Click a row to open the more-info dialog for that entity.
+
+When `name` is omitted, the card uses the entity name from Home Assistant.
+
+## Options
+
+| Option | Values | What it does |
+| --- | --- | --- |
+| `title` | text | Card header. Omit it for no header. |
+| `connected_when` | `on` or `off` | Which state counts as connected. Default is `on`. |
+| `entities` | list | One entry per lamp. Required. |
+
+Each entity entry:
+
+| Option | Values | What it does |
+| --- | --- | --- |
+| `entity` | entity id | Required. |
+| `name` | text | Label. Omit it to use the Home Assistant name. |
+| `row` | number | Items with the same number sit on one line. Default is `1`. |
+| `style` | `connect`, `yesno`, `value` | How the state is drawn. Default is `connect`. |
+| `icon` | MDI icon | Replaces the colored dot. Example: `mdi:fan`. |
+
+## Colors
+
+`connect` is red when connected, green when disconnected, and lime when the state is anything else, including unknown and unavailable.
+
+`yesno` is green for `on` or `yes`, red for `off` or `no`, and yellow for any other state.
+
+`value` prints the sensor state next to the label, such as `high` or `low`. Set `icon` when you do not want a colored dot.
+
+## Files
+
+`hacs.json` is the repository manifest the Marketplace reads. The card file is `dist/heat-connect-card.js`.
+
+Before this repository is listed in the catalog, add a screenshot to this README. The catalog checks that a dashboard repository includes an image.
