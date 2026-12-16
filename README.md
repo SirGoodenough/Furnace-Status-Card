@@ -1,6 +1,6 @@
-# Heat Connect Card
+# Furnace Status Card
 
-Status lamps for a Home Assistant dashboard. Each row can show a connection, a yes or no, or a live sensor value with an icon.
+A Home Assistant card for ThermoPI furnace status. Each row can show a connection, a yes or no, or a live sensor value with an icon.
 
 The card type is `custom:heat-connect-card`.
 
@@ -11,7 +11,7 @@ Home Assistant 2026.11 or newer. This is a dashboard card, so the Marketplace ca
 
 When this repository is in the Marketplace catalog, this My Link opens it directly:
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=SirGoodenough&repository=heat-connect-card&category=plugin)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=SirGoodenough&repository=Furnace-Status-Card&category=plugin)
 
 Until then, add it as a custom repository. Open the custom repositories page:
 
@@ -19,11 +19,11 @@ Until then, add it as a custom repository. Open the custom repositories page:
 
 Then, in **Settings** > **Marketplace**, select **Add from link** and enter:
 
-`https://github.com/SirGoodenough/heat-connect-card`
+`https://github.com/SirGoodenough/Furnace-Status-Card`
 
-Select **Add**, install the card, and reload the browser. Search the Marketplace for `heat-connect-card` if it does not open on its own.
+Select **Add**, install the card, and reload the browser. Search the Marketplace for `Furnace-Status-Card` if it does not open on its own.
 
-The Marketplace copies `heat-connect-card.js` to `www/community/heat-connect-card/` and registers it as a dashboard resource.
+The Marketplace copies `heat-connect-card.js` to `www/community/Furnace-Status-Card/` and registers it as a dashboard resource.
 <!-- ha-marketplace:exclude-end -->
 
 ## Card

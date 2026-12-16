@@ -1,5 +1,5 @@
 {
-  "name": "Heat Connect Card",
+  "name": "Furnace Status Card",
   "filename": "heat-connect-card.js",
   "homeassistant": "2026.11.0"
 }
