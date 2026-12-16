@@ -7,19 +7,21 @@ The card type is `custom:heat-connect-card`.
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
-Home Assistant 2026.11 or newer.
+Home Assistant 2026.11 or newer. This is a dashboard card, so the Marketplace category is `plugin`.
+
+When this repository is in the Marketplace catalog, this My Link opens it directly:
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=SirGoodenough&repository=heat-connect-card&category=plugin)
 
-That My Link opens this repository in your own Home Assistant. Add it, then install it. Reload the browser before you add the card.
+Until then, add it as a custom repository. Open the custom repositories page:
 
-You can also add it by hand:
+[![Open your Home Assistant instance and show the custom repositories you added to the Marketplace.](https://my.home-assistant.io/badges/marketplace_repositories.svg)](https://my.home-assistant.io/redirect/marketplace_repositories/)
 
-1. Open **Settings**, then **Marketplace**.
-2. Select **Add from link**.
-3. Enter `https://github.com/SirGoodenough/heat-connect-card`.
-4. Select **Add**, then install the card.
-5. Reload the browser.
+Then, in **Settings** > **Marketplace**, select **Add from link** and enter:
+
+`https://github.com/SirGoodenough/heat-connect-card`
+
+Select **Add**, install the card, and reload the browser. Search the Marketplace for `heat-connect-card` if it does not open on its own.
 
 The Marketplace copies `heat-connect-card.js` to `www/community/heat-connect-card/` and registers it as a dashboard resource.
 <!-- ha-marketplace:exclude-end -->
