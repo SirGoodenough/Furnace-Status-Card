@@ -69,6 +69,14 @@ entities:
     name: Wood T
     style: yesno
     row: 2
+  - entity: input_number.heat_on_offset
+    name: on
+    style: number
+    row: 2
+  - entity: input_number.heat_off_offset
+    name: off
+    style: number
+    row: 2
   - entity: binary_sensor.wood_fan
     name: Wood Fan
     style: yesno
@@ -99,7 +107,7 @@ Each entity entry:
 | `entity` | entity id | Required. |
 | `name` | text | Label. Omit it to use the Home Assistant name. |
 | `row` | number | Items with the same number sit on one line. Default is `1`. |
-| `style` | `connect`, `yesno`, `value` | How the state is drawn. Default is `connect`. |
+| `style` | `connect`, `yesno`, `value`, `number` | How the state is drawn. Default is `connect`. |
 | `icon` | MDI icon | Replaces the colored dot. Example: `mdi:fan`. |
 
 ## Colors
@@ -109,6 +117,8 @@ Each entity entry:
 `yesno` is green for `on` or `yes`, red for `off` or `no`, and yellow for any other state.
 
 `value` prints the sensor state next to the label, such as `high` or `low`. Set `icon` when you do not want a colored dot.
+
+`number` prints the value in a 4-character slot, wide enough for `10.0`. It has no colored dot and no icon. The word in `name` sits in front of the number, such as `on` or `off`.
 
 ## Files
 

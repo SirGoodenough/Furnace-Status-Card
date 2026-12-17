@@ -7,6 +7,7 @@
 // connect: on is connected (red), off is disconnected (green), otherwise lime.
 // yesno: on/yes is green, off/no is red, otherwise yellow.
 // value: show the sensor state, such as high or low, with an icon instead of a lamp.
+// number: show a value up to 4 characters, such as 10.0, with no lamp and no icon.
 const HEAT_CONNECT_RED = "#e53935";
 const HEAT_CONNECT_GREEN = "#43a047";
 const HEAT_CONNECT_LIME = "#c6ff00";
@@ -99,6 +100,15 @@ class HeatConnectCard extends HTMLElement {
             font-size: 1.05rem;
             line-height: 1.2;
           }
+          .num {
+            width: 4ch;
+            flex: 0 0 4ch;
+            font-size: 1.05rem;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            white-space: nowrap;
+          }
         </style>
         <div class="wrap"></div>
       `;
@@ -168,32 +178,56 @@ class HeatConnectCard extends HTMLElement {
     });
   }
 
+  _numberText(state) {
+    const text = String(state ?? "").trim();
+    const value = Number(text);
+    if (!Number.isFinite(value)) {
+      return "—";
+    }
+    if (text.length <= 4) {
+      return text;
+    }
+    const tenths = value.toFixed(1);
+    return tenths.length <= 4 ? tenths : value.toFixed(0);
+  }
+
   _appearance(style, state) {
     const value = String(state || "").toLowerCase();
+    if (style === "number") {
+      const text = this._numberText(state);
+      return {
+        color: "",
+        word: text,
+        showState: true,
+        plain: true,
+      };
+    }
     if (style === "value") {
       return {
         color: "",
         word: state || "unknown",
         showState: true,
+        plain: false,
       };
     }
     if (style === "yesno") {
       if (value === "yes" || value === "on") {
-        return { color: HEAT_CONNECT_GREEN, word: "yes", showState: false };
+        return { color: HEAT_CONNECT_GREEN, word: "yes", showState: false, plain: false };
       }
       if (value === "no" || value === "off") {
-        return { color: HEAT_CONNECT_RED, word: "no", showState: false };
+        return { color: HEAT_CONNECT_RED, word: "no", showState: false, plain: false };
       }
-      return { color: HEAT_CONNECT_YELLOW, word: state || "unknown", showState: false };
+      return { color: HEAT_CONNECT_YELLOW, word: state || "unknown", showState: false, plain: false };
     }
     if (value !== "on" && value !== "off") {
-      return { color: HEAT_CONNECT_LIME, word: "unknown", showState: false };
+      return { color: HEAT_CONNECT_LIME, word: "unknown", showState: false, plain: false };
     }
     const connected = value === this._connectedWhen;
     return {
       color: connected ? HEAT_CONNECT_RED : HEAT_CONNECT_GREEN,
       word: connected ? "connected" : "disconnected",
       showState: false,
+      plain: false,
     };
   }
 
@@ -246,26 +280,29 @@ class HeatConnectCard extends HTMLElement {
         );
       });
 
-      const dot = row.icon
-        ? document.createElement("ha-icon")
-        : document.createElement("span");
-      if (row.icon) {
-        dot.className = "mark";
-        dot.setAttribute("icon", row.icon);
-      } else {
-        dot.className = "lamp";
-        dot.setAttribute("aria-hidden", "true");
-      }
-
       const label = document.createElement("span");
       label.className = "name";
       label.textContent = name;
 
-      button.append(dot, label);
+      if (!lamp.plain) {
+        const dot = row.icon
+          ? document.createElement("ha-icon")
+          : document.createElement("span");
+        if (row.icon) {
+          dot.className = "mark";
+          dot.setAttribute("icon", row.icon);
+        } else {
+          dot.className = "lamp";
+          dot.setAttribute("aria-hidden", "true");
+        }
+        button.append(dot);
+      }
+
+      button.append(label);
       if (lamp.showState) {
         const reading = document.createElement("span");
-        reading.className = "state";
-        reading.textContent = state;
+        reading.className = lamp.plain ? "num" : "state";
+        reading.textContent = lamp.plain ? lamp.word : state;
         button.append(reading);
       }
       return button;
