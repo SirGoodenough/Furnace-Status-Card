@@ -47,37 +47,37 @@ type: custom:heat-connect-card
 title: Heating Enable
 connected_when: "on"
 entities:
-  - entity: binary_sensor.oil_heat_disable
+  - entity: binary_sensor.thermopi_furnace_oil_heat_disable
     name: Oil E
     row: 1
-  - entity: binary_sensor.wood_disable
+  - entity: binary_sensor.thermopi_furnace_pellet_stove_disable_2
     name: Wood E
     row: 1
-  - entity: binary_sensor.pellet_feed
+  - entity: binary_sensor.thermopi_furnace_pellet_feed
     name: Pellet Feed
     style: yesno
     row: 1
-  - entity: binary_sensor.oil
+  - entity: binary_sensor.thermopi_furnace_oil
     name: Oil T
     style: yesno
     row: 2
-  - entity: binary_sensor.wood
+  - entity: binary_sensor.thermopi_furnace_wood
     name: Wood T
     style: yesno
     row: 2
   - entity: input_number.heat_on_offset
-    name: on
+    name: "on"
     style: number
     row: 2
   - entity: input_number.heat_off_offset
-    name: off
+    name: "off"
     style: number
     row: 2
-  - entity: binary_sensor.wood_fan
+  - entity: binary_sensor.thermopi_furnace_wood_fan
     name: Wood Fan
     style: yesno
     row: 3
-  - entity: sensor.fan_speed
+  - entity: sensor.thermopi_furnace_fan_speed
     name: Fan Speed
     style: value
     icon: mdi:fan
@@ -101,7 +101,7 @@ Each entity entry:
 | Option | Values | What it does |
 | --- | --- | --- |
 | `entity` | entity id | Required. |
-| `name` | text | Label. Omit it to use the Home Assistant name. |
+| `name` | text | Label. Omit it to use the Home Assistant name. Quote `on` and `off`. |
 | `row` | number | Items with the same number sit on one line. Default is `1`. |
 | `style` | `connect`, `yesno`, `value`, `number` | How the state is drawn. Default is `connect`. |
 | `icon` | MDI icon | Replaces the colored dot. Example: `mdi:fan`. |
