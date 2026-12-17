@@ -1,6 +1,10 @@
-# Furnace Status Card
-
 A Home Assistant card for ThermoPI furnace status. Each row can show a connection, a yes or no, or a live sensor value with an icon.
+
+![Version](https://img.shields.io/github/v/release/SirGoodenough/Furnace-Status-Card) [![Community Forum](https://img.shields.io/badge/community-forum-orange.svg?style=for-the-badge)](https://community.home-assistant.io/t/raspi-python-mqtt-sensor-array-for-home-assistant/982594) [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-gold)](https://github.com/SirGoodenough/Furnace-Status-Card/)
+
+[![GitHub issues](https://img.shields.io/github/issues-raw/SirGoodenough/Furnace-Status-Card?style=for-the-badge)](https://github.com/SirGoodenough/Furnace-Status-Card/issues?q=is%3Aopen+is%3Aissue) [![GitHub closed issues](https://img.shields.io/github/issues-closed-raw/SirGoodenough/Furnace-Status-Card?style=for-the-badge)](https://github.com/SirGoodenough/Furnace-Status-Card/issues?q=is%3Aissue+is%3Aclosed) [![GitHub contributors](https://img.shields.io/github/contributors/SirGoodenough/Furnace-Status-Card?style=for-the-badge)](https://github.com/SirGoodenough/Furnace-Status-Card/graphs/contributors)
+
+# Furnace Status Card
 
 ![Sample output](image.png)
 
@@ -9,14 +13,6 @@ The card type is `custom:heat-connect-card`.
 Developed by SirGoodenough and Grok.
 
 Licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/).
-
-## 🧀 If you want to support me
-
-Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
-
-PayPal one-off donation link: https://www.paypal.me/SirGoodenough
-
-#WhatAreWeFixingToday  #SirGoodEnough
 
 This card is tied to [ThermoPI-Furnace](https://github.com/SirGoodenough/ThermoPI-Furnace). The status sensors it shows were added in the release [Anpiel, v2026.12.13](https://github.com/SirGoodenough/ThermoPI-Furnace/releases/tag/v2026.12.13): `Pellet_Feed`, `Wood`, `Wood_Fan`, `Oil`, and `Fan_Speed`. The card also uses the oil and wood enable sensors from that project.
 
@@ -123,3 +119,11 @@ Each entity entry:
 ## Files
 
 `hacs.json` is the repository manifest the Marketplace reads. The card file is `dist/heat-connect-card.js`.
+
+## 🧀 If you want to support me
+
+Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
+
+PayPal one-off donation link: https://www.paypal.me/SirGoodenough
+
+#WhatAreWeFixingToday  #SirGoodEnough
