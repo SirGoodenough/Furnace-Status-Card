@@ -2,6 +2,8 @@
 
 A Home Assistant card for ThermoPI furnace status. Each row can show a connection, a yes or no, or a live sensor value with an icon.
 
+![Sample output](image.png)
+
 The card type is `custom:heat-connect-card`.
 
 Developed by SirGoodenough and Grok.
@@ -111,5 +113,3 @@ Each entity entry:
 ## Files
 
 `hacs.json` is the repository manifest the Marketplace reads. The card file is `dist/heat-connect-card.js`.
-
-Before this repository is listed in the catalog, add a screenshot to this README. The catalog checks that a dashboard repository includes an image.
