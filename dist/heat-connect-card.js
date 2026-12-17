@@ -163,6 +163,19 @@ class HeatConnectCard extends HTMLElement {
     return Math.max(2, Math.ceil(count / 2));
   }
 
+  _nameText(name) {
+    if (name === true) {
+      return "on";
+    }
+    if (name === false) {
+      return "off";
+    }
+    if (name === undefined || name === null) {
+      return "";
+    }
+    return String(name);
+  }
+
   _rowsConfig() {
     return this._config.entities.map((row) => {
       if (typeof row === "string") {
@@ -170,7 +183,7 @@ class HeatConnectCard extends HTMLElement {
       }
       return {
         entity: row.entity,
-        name: row.name || "",
+        name: this._nameText(row.name),
         style: row.style || "connect",
         row: row.row || 1,
         icon: row.icon || "",
