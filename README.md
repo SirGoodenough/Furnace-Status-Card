@@ -6,6 +6,16 @@ The card type is `custom:heat-connect-card`.
 
 Developed by SirGoodenough and Grok.
 
+Licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/).
+
+## 🧀 If you want to support me
+
+Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
+
+PayPal one-off donation link: https://www.paypal.me/SirGoodenough
+
+#WhatAreWeFixingToday  #SirGoodEnough
+
 This card is tied to [ThermoPI-Furnace](https://github.com/SirGoodenough/ThermoPI-Furnace). The status sensors it shows were added in the release [Anpiel, v2026.12.13](https://github.com/SirGoodenough/ThermoPI-Furnace/releases/tag/v2026.12.13): `Pellet_Feed`, `Wood`, `Wood_Fan`, `Oil`, and `Fan_Speed`. The card also uses the oil and wood enable sensors from that project.
 
 The example below matches SirGoodenough's Home Assistant instance: the labels, the three rows, and the color meanings. The entity ids are not universal. Edit `entity`, and change `name` if you want different labels, before the card will match another system.

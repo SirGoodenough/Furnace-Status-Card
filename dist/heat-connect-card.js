@@ -1,10 +1,9 @@
 // Furnace Status Card
-// Copyright (C) 2026 SirGoodenough
+// Copyright (c) 2026 James Chaloupka
 //
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
+// Licensed under Creative Commons Attribution-NonCommercial 4.0 International.
+// https://creativecommons.org/licenses/by-nc/4.0/
+//
 // connect: on is connected (red), off is disconnected (green), otherwise lime.
 // yesno: on/yes is green, off/no is red, otherwise yellow.
 // value: show the sensor state, such as high or low, with an icon instead of a lamp.
